@@ -37,6 +37,8 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
 
         private readonly List<double> sliderStrains = new List<double>();
 
+        private readonly List<double> snapProbabilities = [];
+
         protected override double HitProbability(double skill, double difficulty)
         {
             if (difficulty <= 0) return 1;
@@ -109,6 +111,8 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             double pSnap = calculateSnapFlowProbability(flowDifficulty / combinedSnapDifficulty);
             double pFlow = 1 - pSnap;
 
+            snapProbabilities.Add(pSnap);
+
             if (Mods.Any(m => m is OsuModTouchDevice))
             {
                 agilityDifficulty = DiffUtils.Pow(agilityDifficulty, 0.89);
@@ -171,6 +175,25 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
 
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
             return sliderStrains.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.73, 10, 1.1));
+        }
+
+        /// <inheritdoc />
+        /// <summary>
+        /// Calculates the number of strains weighted against the top strain.
+        /// The result is scaled by clock rate as it affects the total number of strains.
+        /// </summary>
+        public override double CountTopWeightedStrains(double difficultyValue)
+        {
+            if (ObjectDifficulties.Count == 0)
+                return 0.0;
+
+            double consistentTopStrain = difficultyValue * (1 - DecayWeight); // What would the top strain be if all strain values were identical
+
+            if (consistentTopStrain == 0)
+                return ObjectDifficulties.Count;
+
+            // Use a weighted sum of all strains. Constants are arbitrary and give nice values
+            return ObjectDifficulties.Zip(snapProbabilities, (s, pSnap) => DiffUtils.Logistic(s / consistentTopStrain, 0.88, 10, 0.1 + 1 * pSnap)).Sum();
         }
     }
 }
