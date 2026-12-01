@@ -177,12 +177,11 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             return sliderStrains.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.73, 10, 1.1));
         }
 
-        /// <inheritdoc />
         /// <summary>
-        /// Calculates the number of strains weighted against the top strain.
+        /// Calculates the number of strains weighted against the top strain, adjusted by the probability of flowing the note.
         /// The result is scaled by clock rate as it affects the total number of strains.
         /// </summary>
-        public override double CountTopWeightedStrains(double difficultyValue)
+        public double CountFlowAdjustedTopWeightedStrains(double difficultyValue)
         {
             if (ObjectDifficulties.Count == 0)
                 return 0.0;
@@ -192,7 +191,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             if (consistentTopStrain == 0)
                 return ObjectDifficulties.Count;
 
-            // Use a weighted sum of all strains. Constants are arbitrary and give nice values
+            // Use a weighted sum of all strains while valuing flowed notes less. Constants are arbitrary and give nice values
             return ObjectDifficulties.Zip(snapProbabilities, (s, pSnap) => DiffUtils.Logistic(s / consistentTopStrain, 0.88, 10, 0.2 + 0.9 * pSnap)).Sum();
         }
     }
