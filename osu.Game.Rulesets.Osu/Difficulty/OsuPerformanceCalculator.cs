@@ -225,7 +225,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty
                     Math.Log(totalHits + 1) - attributes.AimMissPenaltyCoefficientA - attributes.AimMissPenaltyCoefficientB - attributes.AimMissPenaltyCoefficientC
                 ];
 
-                aimValue *= calculatePolynomialMissPenalty(relevantMissCount, coefficients);
+                aimValue *= calculateStrainCountMissPenalty(relevantMissCount, attributes.AimDifficultStrainCount);
             }
 
             // TC bonuses are excluded when blinds is present as the increased visual difficulty is unimportant when notes cannot be seen.
