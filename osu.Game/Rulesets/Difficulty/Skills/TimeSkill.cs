@@ -205,13 +205,15 @@ namespace osu.Game.Rulesets.Difficulty.Skills
 
             // What would the top strain be if all strain values were identical.
             // We don't have decay weight in FC time, so we just use the old live one of 0.95.
-            double consistentTopStrain = difficultyValue * (1 - 0.95);
+            double consistentTopStrain = difficultyValue * (1 - 0.9);
 
             if (consistentTopStrain == 0)
                 return ObjectDifficulties.Count;
 
+            double highestDifficulty = ObjectDifficulties.Max();
+
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
-            return ObjectDifficulties.Sum(s => 1.1 / (1 + Math.Exp(-10 * (s / consistentTopStrain - 0.88))));
+            return ObjectDifficulties.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.75, 10, 1.1));
         }
 
         public static double DifficultyToPerformance(double difficulty) => 4.0 * Math.Pow(difficulty, 3.0);

@@ -172,8 +172,10 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             if (consistentTopStrain == 0)
                 return 0;
 
+            double h = sliderStrains.Max();
+
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
-            return sliderStrains.Sum(s => DiffUtils.Logistic(s / consistentTopStrain, 0.88, 10, 1.1));
+            return sliderStrains.Sum(s => DiffUtils.Logistic(s / h, 0.75, 10, 1.1));
         }
     }
 }
