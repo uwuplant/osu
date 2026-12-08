@@ -20,7 +20,7 @@ namespace osu.Game.Rulesets.Difficulty.Skills
         private const double ms_to_minutes = 1.0 / 60000.0;
 
         // FC time specific constants
-        private const double time_threshold_minutes = 24;
+        private const double time_threshold_minutes = 18;
         private const double max_delta_time = 5000;
         private const double retry_cooldown_time = 5000;
 
@@ -203,11 +203,7 @@ namespace osu.Game.Rulesets.Difficulty.Skills
             if (ObjectDifficulties.Count == 0)
                 return 0.0;
 
-            // What would the top strain be if all strain values were identical.
-            // We don't have decay weight in FC time, so we just use the old live one of 0.95.
-            double consistentTopStrain = difficultyValue * (1 - 0.9);
-
-            if (consistentTopStrain == 0)
+            if (difficultyValue == 0)
                 return ObjectDifficulties.Count;
 
             double highestDifficulty = ObjectDifficulties.Max();

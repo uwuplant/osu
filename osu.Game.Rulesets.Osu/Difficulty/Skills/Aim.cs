@@ -73,7 +73,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
         {
             const double skill_multiplier_snap = 78.3;
             const double skill_multiplier_agility = 32.5;
-            const double skill_multiplier_flow = 251.0;
+            const double skill_multiplier_flow = 235.0;
             const double skill_multiplier_spinner = 22.0;
 
             if (current.BaseObject is Spinner)
@@ -164,18 +164,13 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
 
         public double CountTopWeightedSliders(double difficultyValue)
         {
-            if (sliderStrains.Count == 0)
+            if (sliderStrains.Count == 0 || difficultyValue == 0)
                 return 0;
 
-            double consistentTopStrain = difficultyValue * (1 - 0.9); // What would the top strain be if all strain values were identical
-
-            if (consistentTopStrain == 0)
-                return 0;
-
-            double h = sliderStrains.Max();
+            double highestDifficulty = sliderStrains.Max();
 
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
-            return sliderStrains.Sum(s => DiffUtils.Logistic(s / h, 0.75, 10, 1.1));
+            return sliderStrains.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.75, 10, 1.1));
         }
     }
 }
