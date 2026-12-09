@@ -170,7 +170,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             double highestDifficulty = sliderStrains.Max();
 
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
-            return sliderStrains.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.75, 10, 1.1));
+            return sliderStrains.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.73, 10, 1.1));
         }
     }
 }

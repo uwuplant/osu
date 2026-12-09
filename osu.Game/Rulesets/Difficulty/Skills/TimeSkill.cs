@@ -209,7 +209,7 @@ namespace osu.Game.Rulesets.Difficulty.Skills
             double highestDifficulty = ObjectDifficulties.Max();
 
             // Use a weighted sum of all strains. Constants are arbitrary and give nice values
-            return ObjectDifficulties.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.75, 10, 1.1));
+            return ObjectDifficulties.Sum(s => DiffUtils.Logistic(s / highestDifficulty, 0.73, 10, 1.1));
         }
 
         public static double DifficultyToPerformance(double difficulty) => 4.0 * Math.Pow(difficulty, 3.0);
