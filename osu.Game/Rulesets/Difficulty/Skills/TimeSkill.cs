@@ -20,7 +20,7 @@ namespace osu.Game.Rulesets.Difficulty.Skills
         private const double ms_to_minutes = 1.0 / 60000.0;
 
         // FC time specific constants
-        private const double time_threshold_minutes = 18;
+        private const double time_threshold_minutes = 30;
         private const double max_delta_time = 5000;
         private const double retry_cooldown_time = 15000;
 
